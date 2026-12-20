@@ -11,5 +11,8 @@ fn main() {
     let bad = column_categorical::encode_category(raw3[..], 3, 2, codes[..]);
     assert(!bad.ok && bad.rc == 2);
     assert(column_categorical::categorical_diagnostic(bad.rc) == "category cardinality exceeded max_dict");
+    // edge coverage
+    let inv = column_categorical::encode_category(raw[..], 4, 0, codes[..]);
+    assert(!inv.ok && inv.rc == 1 && column_categorical::categorical_diagnostic(inv.rc) == "invalid max dictionary size");
     print("E2E OK");
 }
