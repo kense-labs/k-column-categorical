@@ -1,0 +1,8 @@
+{
+  "scope": "字典类别编码器，将原始类别值映射为稠密整数编码，超出最大词典基数 max_dict 时拒绝而不静默截断。",
+  "domain": "最大词典容量 1..3 与 3 元素重复/不同类别序列共 36 组类别编码。",
+  "mutant": [
+    "        if dict_len >= max_dict {",
+    "        if dict_len > max_dict {"
+  ]
+}
