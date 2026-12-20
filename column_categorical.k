@@ -1,7 +1,7 @@
 namespace column_categorical;
 
 import std;
-import .internal.core;
+import .internal.column_categorical_core;
 
 struct CatResult {
     ok:          bool = false,
@@ -24,7 +24,7 @@ fn encode_category(raw: const i64[:], n: i64, max_dict: i64, codes: i64[:]) -> C
     var dict_len: i64     = 0;
     var csum:     i64     = 0;
     for i in 0..n {
-        let pos = core::find_cat(dict[..], dict_len, raw[i]);
+        let pos = column_categorical_core::find_cat(dict[..], dict_len, raw[i]);
         if pos >= 0 {
             codes[i] = pos;
             csum += pos;

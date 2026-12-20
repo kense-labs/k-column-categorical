@@ -1,4 +1,4 @@
-namespace core;
+namespace column_categorical_core;
 
 import std;
 
