@@ -10,13 +10,13 @@ struct CatResult {
     code_sum:    i64  = 0,
 }
 
-fn categorical_diagnostic(rc: i64) -> const u8[:] {
+inline fn categorical_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid max dictionary size"; }
     return "category cardinality exceeded max_dict";
 }
 
-fn encode_category(raw: const i64[:], n: i64, max_dict: i64, codes: i64[:]) -> CatResult {
+inline fn encode_category(raw: const i64[:], n: i64, max_dict: i64, codes: i64[:]) -> CatResult {
     if max_dict <= 0 || max_dict > 16 || n < 0 || n > raw.len || n > codes.len {
         return CatResult { ok: false, rc: 1, cardinality: 0, code_sum: 0 };
     }
